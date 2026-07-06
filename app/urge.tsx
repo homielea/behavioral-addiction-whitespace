@@ -59,7 +59,8 @@ export default function Urge() {
   const finish = (outcome: UrgeOutcome) => {
     appendUrge({
       vertical: profile.activeVertical,
-      frictionCompleted: completed.current,
+      // choosing any exit completes the step the user is standing on
+      frictionCompleted: [...completed.current, step.id],
       outcome,
     });
     router.replace('/');
